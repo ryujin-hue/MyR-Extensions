@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyR Declarative Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","baseUrl","requests"],
+  "properties": {
+    "id": {"type": "string"},
+    "baseUrl": {"type": "string", "pattern": "^https://"},
+    "requests": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "search": {"$ref": "#/$defs/request"},
+        "details": {"$ref": "#/$defs/request"},
+        "chapters": {"$ref": "#/$defs/request"},
+        "pages": {"$ref": "#/$defs/request"},
+        "latest": {"$ref": "#/$defs/request"}
+      }
+    }
+  },
+  "$defs": {"request": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["method","path"],
+    "properties": {
+      "method": {"const": "GET"},
+      "path": {"type": "string", "pattern": "^(?!/|.*://)[A-Za-z0-9._~/-]+$"},
+      "query": {"type": "object", "additionalProperties": {"type": "string"}}
+    }
+  }}
+}
