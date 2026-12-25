@@ -1,0 +1,8 @@
+{
+  "id": "org.example.myr.fixture",
+  "baseUrl": "https://example.org",
+  "requests": {
+    "search": {"method": "GET", "path": "search"},
+    "details": {"method": "GET", "path": "details/{id}"}
+  }
+}
