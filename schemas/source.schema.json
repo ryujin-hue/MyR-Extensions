@@ -25,7 +25,7 @@
     "required": ["method","path"],
     "properties": {
       "method": {"const": "GET"},
-      "path": {"type": "string", "pattern": "^(?!/|.*://)[A-Za-z0-9._~/-]+$"},
+      "path": {"type": "string", "pattern": "^(?!/|.*://)[A-Za-z0-9._~/{}-]+$"},
       "query": {"type": "object", "additionalProperties": {"type": "string"}}
     }
   }}
